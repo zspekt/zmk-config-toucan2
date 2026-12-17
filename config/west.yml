@@ -1,0 +1,31 @@
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: caksoylar
+      url-base: https://github.com/caksoylar
+    - name: beekeeb
+      url-base: https://github.com/beekeeb
+    # Additional modules containing boards/shields/custom code can be listed here as well
+    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
+  projects:
+    # Toucan2 stays on ZMK v0.3 (Zephyr 3.5): the trackpad driver below has not
+    # been ported to Zephyr 4.x. Don't bump this without checking zmk_driver_azoteq.
+    - name: zmk
+      remote: zmkfirmware
+      revision: edf5c0814fd3ea202e43aad2d68fd32e882a518c # v0.3
+      import: app/west.yml
+    # LED battery/connection indicator
+    - name: zmk-rgbled-widget
+      remote: caksoylar
+      revision: 8756cb7b8114069fa3c25c6f6c990f24988fceff # v0.3 as of 2026-12-16
+    # Azoteq TPS43 (IQS5xx) trackpad driver
+    - name: zmk_driver_azoteq
+      remote: beekeeb
+      revision: c329f309b7481e5723603550b15f48e24d0c8a6a # main as of 2026-12-16
+    # pinch-to-zoom -> key presses
+    - name: zmk-input-zoom
+      remote: beekeeb
+      revision: 91bbe0c0e02145da50c9df798489479d28be1804 # main as of 2026-12-16
+  self:
+    path: config

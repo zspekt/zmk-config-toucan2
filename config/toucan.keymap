@@ -1,0 +1,180 @@
+/*
+ * Toucan2 port of config/corne.keymap (zmk-config, Corne / nice!nano).
+ * Same 3x6+3 layout, so layers 0-8 are copied 1:1. Layer 9 is new: it's
+ * the trackpad "touch" layer (thumb keys become mouse buttons while a
+ * finger is on the pad).
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
+
+#define BASE   0
+#define LOWER  1
+#define RAISE  2
+#define ADJUST 3
+#define CALC   4
+#define CALARW 5
+#define MOUSE  6
+#define BT     7
+#define DISC   8
+#define TOUCH  9
+
+/ {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_layer {
+            if-layers = <LOWER RAISE>;
+            then-layer = <ADJUST>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "BASE";
+            bindings = <
+&kp TAB           &kp Q  &kp W  &kp E             &kp R  &kp T       &kp Y      &kp U  &kp I      &kp O    &kp P     &kp BSPC
+&mt LSHFT ESCAPE  &kp A  &kp S  &kp D             &kp F  &kp G       &kp H      &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
+&kp LCTRL         &kp Z  &kp X  &kp C             &kp V  &kp B       &kp N      &kp M  &kp COMMA  &kp DOT  &kp FSLH  &mt RSHFT RET
+                                &mt LEFT_ALT TAB  &mo 1  &kp LGUI    &kp SPACE  &mo 2  &kp RALT
+            >;
+        };
+
+        lower_layer {
+            display-name = "LOWER";
+            bindings = <
+&kp TAB         &trans  &trans  &trans  &trans  &trans      &trans     &kp PAGE_UP  &kp INS   &kp PAGE_DOWN  &none   &kp DELETE
+&mt LSHFT CAPS  &none   &none   &none   &none   &none       &kp LEFT   &kp DOWN     &kp UP    &kp RIGHT      &trans  &trans
+&kp LCTRL       &trans  &trans  &trans  &trans  &trans      &trans     &kp HOME     &trans    &kp END        &trans  &mt RIGHT_SHIFT ENTER
+                                &trans  &none   &kp LGUI    &kp SPACE  &mo 2        &kp RALT
+            >;
+        };
+
+        raise_layer {
+            display-name = "RAISE";
+            bindings = <
+&kp TAB           &kp N1  &kp N2  &kp N3  &kp N4  &kp N5      &kp N6     &kp N7                &kp N8                 &kp N9          &kp N0           &kp BSPC
+&mt LSHFT ESCAPE  &trans  &trans  &trans  &trans  &trans      &kp MINUS  &kp EQUAL             &kp LBKT               &kp RBKT        &kp BSLH         &kp GRAVE
+&kp LCTRL         &trans  &trans  &trans  &trans  &trans      &kp TILDE  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp LEFT_BRACE  &kp RIGHT_BRACE  &mt RSHFT RET
+                                  &trans  &mo 1   &kp LWIN    &kp SPACE  &none                 &kp RALT
+            >;
+        };
+
+        adjust_layer {
+            display-name = "ADJUST";
+            bindings = <
+&none             &kp F10     &kp F11  &kp F7  &kp F8  &kp F9    &tog 6            &tog 7  &kp F20 &kp K_VOLUME_DOWN  &kp K_VOLUME_UP   &kp K_MUTE
+&trans            &kp F12     &tog 4   &kp F4  &kp F5  &kp F6    &none             &none   &none   &none              &kp K_PLAY_PAUSE  &none
+&mt LCTRL K_PREV  &kp K_NEXT  &none    &kp F1  &kp F2  &kp F3    &kp LC(LEFT_ALT)  &none   &none   &none              &none             &trans
+                                       &trans  &none   &trans    &kp PRINTSCREEN   &none   &trans
+            >;
+        };
+
+        calc_layer {
+            display-name = "CALC";
+            bindings = <
+&none  &none  &none   &none  &none  &none    &kp N7    &kp N8  &kp N9        &kp SPACE  &none            &kp BACKSPACE
+&none  &none  &tog 4  &none  &none  &none    &kp N4    &kp N5  &kp N6        &kp MINUS  &kp KP_ASTERISK  &none
+&none  &none  &none   &none  &none  &none    &kp N1    &kp N2  &kp N3        &kp DOT    &kp FSLH         &kp RET
+                      &none  &mo 5  &none    &kp PLUS  &mo 5   &kp NUMBER_0
+            >;
+        };
+
+        calarrow_layer {
+            display-name = "CALARW";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans  &trans     &trans  &trans
+&trans  &trans  &none   &trans  &trans  &trans    &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans    &trans  &trans     &trans  &trans
+                        &trans  &trans  &trans    &trans    &trans    &trans
+            >;
+        };
+
+        // keyboard mouse emulation; still works, though the trackpad mostly replaces it
+        mouse_layer {
+            display-name = "MOUSE";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans    &trans      &tog 6          &msc SCRL_UP    &trans        &msc SCRL_DOWN   &trans  &trans
+&trans  &trans  &trans  &trans  &mkp MB1  &mkp MB2    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &trans  &trans
+&trans  &trans  &trans  &trans  &trans    &trans      &trans          &trans          &trans        &trans           &trans  &trans
+                        &trans  &trans    &trans      &trans          &trans          &trans
+            >;
+        };
+
+        // bottom-left: &studio_unlock (new) - needed before ZMK Studio can edit the keymap
+        bluetooth {
+            display-name = "BT";
+            bindings = <
+&none            &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &none  &tog 7      &none       &none  &none  &none
+&none            &none         &none         &none         &none         &none           &none  &bt BT_NXT  &bt BT_PRV  &none  &none  &none
+&studio_unlock   &none         &none         &none         &out OUT_USB  &none           &none  &out OUT_BLE  &none       &none  &none  &none
+                                             &none         &mo 8         &none           &none  &mo 8       &none
+            >;
+        };
+
+        disconnect {
+            display-name = "DISC";
+            bindings = <
+&bt BT_CLR_ALL  &bt BT_DISC 0  &bt BT_DISC 1  &bt BT_DISC 2  &bt BT_DISC 3  &bt BT_DISC 4    &trans  &trans  &trans  &trans  &trans  &bt BT_CLR
+&trans          &trans         &trans         &trans         &trans         &trans           &trans  &trans  &trans  &trans  &trans  &trans
+&trans          &trans         &trans         &trans         &trans         &trans           &trans  &trans  &trans  &trans  &trans  &trans
+                                              &trans         &trans         &trans           &trans  &trans  &trans
+            >;
+        };
+
+        // Active only while a finger is on the trackpad (see &is_touching_processor below).
+        // Thumbs become mouse buttons, same as beekeeb's stock Toucan2 keymap.
+        touch_layer {
+            display-name = "TOUCH";
+            bindings = <
+&trans  &trans  &trans  &trans     &trans     &trans       &trans     &trans     &trans     &trans  &trans  &trans
+&trans  &trans  &trans  &trans     &trans     &trans       &trans     &trans     &trans     &trans  &trans  &trans
+&trans  &trans  &trans  &trans     &trans     &trans       &trans     &trans     &trans     &trans  &trans  &trans
+                        &mkp MCLK  &mkp LCLK  &mkp RCLK    &mkp LCLK  &mkp RCLK  &mkp MCLK
+            >;
+        };
+
+        // spare slots so ZMK Studio can add layers
+        extra_1 {
+            status = "reserved";
+        };
+
+        extra_2 {
+            status = "reserved";
+        };
+    };
+};
+
+/*
+ * Trackpad overrides of nodes defined in boards/shields/toucan/toucan.dtsi
+ */
+
+// The shield hardcodes `&mo 4` (its mouse layer) while touching. Layer 4 here is
+// CALC, so point it at the touch layer instead.
+&is_touching_processor {
+    bindings = <&mo TOUCH>;
+};
+
+// Pinch-to-zoom. Shield default is Cmd+-/= (macOS); Ctrl+-/= is what Linux apps use.
+&zip_zoom_mapper {
+    bindings = <&kp LC(MINUS)>, <&kp LC(EQUAL)>;
+};
+
+// 3-finger swipes (up, right, down, left) keep the shield default:
+// Ctrl+Super+arrows. Bind those in Hyprland, e.g.
+//   bind = SUPER CTRL, right, workspace, e+1
+//   bind = SUPER CTRL, left,  workspace, e-1
+// To change them:
+// &swipe_button_mapper {
+//     bindings = <&kp LC(LG(UP))>, <&kp LC(LG(RIGHT))>, <&kp LC(LG(DOWN))>, <&kp LC(LG(LEFT))>;
+// };
+
+// Holding LOWER or RAISE turns 1-finger trackpad movement into scrolling
+// (shield default, `scroller { layers = <1 2>; }` in toucan.dtsi). Two-finger
+// scroll works on every layer anyway.
