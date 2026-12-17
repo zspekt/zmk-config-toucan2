@@ -66,11 +66,13 @@
             >;
         };
 
+        // &bootloader (top-left, home-row-right): reboots *that half* into UF2
+        // flashing mode, so you don't need the RST button (hard to reach on the right)
         adjust_layer {
             display-name = "ADJUST";
             bindings = <
-&none             &kp F10     &kp F11  &kp F7  &kp F8  &kp F9    &tog 6            &tog 7  &kp F20 &kp K_VOLUME_DOWN  &kp K_VOLUME_UP   &kp K_MUTE
-&trans            &kp F12     &tog 4   &kp F4  &kp F5  &kp F6    &none             &none   &none   &none              &kp K_PLAY_PAUSE  &none
+&bootloader       &kp F10    &kp F11  &kp F7  &kp F8  &kp F9    &tog 6            &tog 7  &kp F20 &kp K_VOLUME_DOWN  &kp K_VOLUME_UP   &kp K_MUTE
+&trans            &kp F12     &tog 4   &kp F4  &kp F5  &kp F6    &none             &none   &none   &none              &kp K_PLAY_PAUSE  &bootloader
 &mt LCTRL K_PREV  &kp K_NEXT  &none    &kp F1  &kp F2  &kp F3    &kp LC(LEFT_ALT)  &none   &none   &none              &none             &trans
                                        &trans  &none   &trans    &kp PRINTSCREEN   &none   &trans
             >;
